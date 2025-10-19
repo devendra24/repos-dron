@@ -1,0 +1,13 @@
+kind: pipeline
+type: docker
+name: build-pipeline
+
+steps:
+  - name: clone-and-build
+    image: mcr.microsoft.com/dotnet/sdk:7.0   # Use your build environment
+    commands:
+      - echo "Cloning repository..."
+      - git clone https://your-repo-url.git
+      - cd sample-app
+      - echo "Building project..."
+      - dotnet build
